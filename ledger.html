@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ledger — SinKittens · payment doors & receipts</title>
+<meta name="description" content="SinKittens payment registry: each kitten's official doors, client receipts, and the impostor warning. The house never touches money — it only keeps the receipts. 18+">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<meta property="og:title" content="The Ledger — SinKittens">
+<meta property="og:description" content="Official doors, filed receipts, impostor warnings. The house keeps receipts; it never holds money.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--sk-base:#07060a;--sk-panel:#100b14;--sk-ink:#f4eef8;--sk-ink-dim:#cbc0d4;--sk-gray:#a99bb8;
+  --sk-accent:#ff48b9;--sk-accent-deep:#c4126e;--sk-violet:#c9a6ff;--sk-cyan:#8fe7ff;--sk-gold:#e7d3b0;
+  --sk-hairline:inset 0 0 0 1px #ff4d8d80;--sk-deepdrop:0 18px 34px #00000080;
+  --sk-accent-glow:0 0 calc(54px * 1) var(--sk-accent);
+  --sk-bg-ambient:radial-gradient(700px 420px at 50% -8%, color-mix(in oklab,var(--sk-accent) 13%,transparent), transparent 70%)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--sk-base);color:var(--sk-ink);font-family:"Outfit",system-ui,sans-serif;font-size:16.5px;line-height:1.65;
+  background-image:var(--sk-bg-ambient);background-repeat:no-repeat}
+.wrap{max-width:52rem;margin:0 auto;padding:2rem 1.2rem 3rem}
+.display{font-family:"Cinzel",serif;letter-spacing:.08em}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8rem}
+h1{font-family:"Cinzel",serif;font-size:1.8rem;letter-spacing:.06em;padding-bottom:.2rem;text-shadow:var(--sk-accent-glow)}
+h1 span{color:var(--sk-accent)}
+.sub{color:var(--sk-gray);padding-bottom:1.4rem;max-width:38rem}
+h2{font-family:"Cinzel",serif;font-size:1.2rem;letter-spacing:.05em;display:flex;align-items:baseline;gap:.6rem;padding:2.2rem 0 1rem}
+h2::before{content:"";width:.55rem;height:.55rem;border-radius:46% 54% 48% 52%;background:var(--sk-accent);box-shadow:0 0 12px var(--sk-accent);flex:none;align-self:center}
+h2 .charter{font-family:"Outfit";font-style:italic;font-weight:300;font-size:.82rem;color:var(--sk-gray);letter-spacing:0}
+.law{border-left:3px solid var(--sk-accent);background:var(--sk-panel);border-radius:0 14px 14px 0;
+  padding:1rem 1.2rem;margin:1.2rem 0}
+.law b{color:var(--sk-ink)}
+.law{color:var(--sk-gray);font-size:.95rem}
+table{width:100%;border-collapse:collapse;font-family:ui-monospace,monospace;font-size:.8rem}
+th{color:var(--sk-violet);text-align:left;padding:.5rem .6rem;border-bottom:1px solid #ff4d8d59;letter-spacing:.06em}
+td{padding:.5rem .6rem;border-bottom:1px solid #ffffff14;color:var(--sk-ink-dim)}
+td:first-child{color:var(--sk-ink)}
+.st{font-weight:600}
+.st.PENDING{color:var(--sk-gold)} .st.CONFIRMED{color:var(--sk-cyan)} .st.VOID{color:#ff6b6b}
+.door{display:flex;justify-content:space-between;gap:.8rem;padding:.5rem 0;border-bottom:1px solid #ffffff12;
+  font-family:ui-monospace,monospace;font-size:.82rem}
+.door b{color:var(--sk-ink);font-weight:600}
+.door span{color:var(--sk-gray)}
+.back{display:inline-block;margin-top:2rem;color:var(--sk-cyan);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>THE <span>LEDGER</span></h1>
+  <p class="sub">Payment doors, filed receipts, and the impostor warning — the receipts-first
+  answer to a market full of fake shoutouts and stolen faces.</p>
+
+  <div class="law">
+    <b>The law of the house:</b> SinKittens <b>never holds, routes, or touches money</b>.
+    Clients pay kittens directly on <b>their own registered doors</b>. The ledger documents
+    doors and receipt claims — it is not a bank, a processor, or an escrow. Client phone
+    numbers and payment details are never collected here; receipts are claims until the
+    kitten confirms them, and every entry is hash-chained so the past can't be rewritten.
+  </div>
+
+  <h2>Payment doors <span class="charter">registered per collar — anything not listed is an impostor</span></h2>
+  <div id="doors"><div class="law">loading registry…</div></div>
+
+  <h2>Receipt ledger <span class="charter">claims until confirmed — the chain remembers</span></h2>
+  <div id="receipts"><div class="law">loading receipts…</div></div>
+
+  <h2>How a client uses this <span class="charter">the honest path, in four lines</span></h2>
+  <div class="law">
+    1. Open her room and read <b>her registered doors only</b>.<br>
+    2. Pay directly on her platform — subscriptions, tips, cam minutes. The house never sees it.<br>
+    3. Optionally file a claim: <span class="mono">/receipt &lt;collar&gt; &lt;amount&gt; &lt;platform&gt;</span> to
+    <a href="https://t.me/JANAX402_bot">@JANAX402_bot</a> — it waits as PENDING.<br>
+    4. She confirms it → the wall remembers, her trail glows. Claims that stay unconfirmed are
+    just words; confirmed ones are receipts the whole house can see.
+  </div>
+
+  <a class="back" href="index.html">← back to the house</a>
+</div>
+
+<script>
+  const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  async function loadJSON(u){ const r = await fetch(u,{cache:'no-store'}); if(!r.ok) throw 0; return r.json(); }
+  loadJSON('roster.json').then(d=>{
+    const el=document.getElementById('doors');
+    const claimed=d.collars.filter(c=>c.state!=='open');
+    el.innerHTML = claimed.length? claimed.map(c=>{
+      const doors=c.doors&&c.doors.length? c.doors.map(x=>`<div class="door"><b>${esc(x.platform)}</b><span>${esc(x.handle)}</span></div>`).join('')
+        : '<div class="door"><span>no doors registered yet — receipts wait unconfirmed</span></div>';
+      return `<h2 style="font-size:1rem">${esc(c.name)} <span class="charter">collar ${String(c.n).padStart(2,'0')} · ${c.state==='founder'?'founder':'kitten'}</span></h2>${doors}`;
+    }).join('') : '<div class="law">the thirty are open — doors appear as collars fill.</div>';
+  }).catch(()=>{document.getElementById('doors').innerHTML='<div class="law">registry feed asleep.</div>'});
+  loadJSON('payments.json').then(d=>{
+    const el=document.getElementById('receipts');
+    const r=(d.receipts||[]).slice(-20).reverse();
+    el.innerHTML = r.length? `<table><tr><th>id</th><th>collar</th><th>amount</th><th>door</th><th>status</th></tr>${
+      r.map(x=>`<tr><td>${esc(x.id)}</td><td>${esc(x.collar)}</td><td>${esc(x.amount)}</td><td>${esc(x.platform)}</td><td class="st ${esc(x.status)}">${esc(x.status)}</td></tr>`).join('')}</table>`
+      : '<div class="law">no receipts filed yet. the ledger is patient.</div>';
+  }).catch(()=>{document.getElementById('receipts').innerHTML='<div class="law">receipt feed asleep.</div>'});
+</script>
+</body>
+</html>

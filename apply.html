@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apply — SinKittens · one of thirty collars</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--sk-base:#09070b;--sk-panel:#120c18;--sk-ink:#f4eef8;--sk-gray:#b3a6bc;
+  --sk-accent:#ff48b9;--sk-accent-glow:0 0 calc(60px * 1) var(--sk-accent);--sk-hairline:inset 0 0 0 1px #ff4d8d59}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--sk-base);color:var(--sk-ink);font-family:"Outfit",system-ui,sans-serif;font-size:16px;line-height:1.6;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.wrap{max-width:44rem;margin:0 auto;padding:2rem 1.2rem 3rem}
+h1{font-family:"Cinzel",serif;letter-spacing:.05em;padding-bottom:.2rem;font-size:1.6rem}
+p.note{color:var(--sk-gray);padding-bottom:.6rem}
+.label{font-family:ui-monospace,monospace;font-size:.72rem;color:var(--sk-violet);display:block;padding:1.1rem 0 .15rem;letter-spacing:.08em}
+.q{width:100%;font-family:ui-monospace,monospace;font-size:.9rem;color:var(--sk-ink);background:transparent;
+  border:none;border-bottom:1px solid #ff4d8d4d;padding:.5rem 0 .45rem;color:var(--sk-ink);resize:vertical}
+.q:focus{outline:none;border-bottom-color:var(--sk-accent)}
+.ack{display:flex;gap:.6rem;align-items:flex-start;padding-top:1.1rem;font-size:.85rem;color:var(--sk-gray)}
+.ack input{margin-top:.25rem;accent-color:var(--sk-accent)}
+.send{display:inline-block;margin-top:1.5rem;padding:.7rem 1.4rem;border-radius:999px;border:none;cursor:pointer;
+  background:linear-gradient(180deg,var(--sk-accent),#c4126e);color:#fff;font-weight:600;letter-spacing:.08em;
+  font-family:"Cinzel",serif;box-shadow:var(--sk-accent-glow)}
+.send[disabled]{opacity:.4;cursor:not-allowed}
+.fine{font-size:.75rem;color:var(--sk-gray);padding-top:1rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Claim a collar</h1>
+  <p class="note">Thirty founding collars exist. Applications are read by one human. Nothing automated
+  ever contacts you — if a "recruiter" messages you first, it isn't us, and it's reportable.</p>
+
+  <form id="apply" novalidate>
+    <label class="label" for="a1">01 — WHO ARE YOU? (NAME/HANDLE + PLATFORM LINK)</label>
+    <textarea id="a1" class="q" rows="2" placeholder="exact links only — the house checks them against real doors"></textarea>
+
+    <label class="label" for="a2">02 — WHAT DO YOU MAKE / OFFER, AND WHERE DO CLIENTS PAY YOU TODAY?</label>
+    <textarea id="a2" class="q" rows="2" placeholder="keep it short — payments must already live on your own platforms"></textarea>
+
+    <label class="label" for="a3">03 — WHICH PAGE(S) WOULD YOU EMBED? (X POSTS · IG · REDDIT · CAM)</label>
+    <textarea id="a3" class="q" rows="2" placeholder="official-door URLs only — the house embeds from the source"></textarea>
+
+    <label class="label" for="a4">04 — WHY FOUNDED COLLA SHOULD BE YOURS? ONE HONEST PARAGRAPH.</label>
+    <textarea id="a4" class="q" rows="3" placeholder="be you. templates are visible from orbit."></textarea>
+
+    <div class="ack">
+      <input type="checkbox" id="ack-rails" required>
+      <label for="ack-rails">I confirm I am 18+ (or the legal age in my jurisdiction), understand that
+      SinKittens hosts links/embeds and nothing else, that verification involves off-platform
+      document checks before the collar badge activates, and I want <b>out at any time</b> — exit is
+      sacred, to me and every visitor alike.</label>
+    </div>
+
+    <button type="submit" class="send" id="sendBtn" disabled>FILE MY APPLICATION ↗ DM THE HOUSE</button>
+    <p class="fine" id="fine">No backend, nothing stored — your answers render into one message that
+    opens in your own Telegram. Applications read like receipts; the thirty are chosen, not bought.</p>
+  </form>
+</div>
+
+<script>
+const sendBtn=document.getElementById('sendBtn'),ack=document.getElementById('ack-rails');
+ack.addEventListener('change',()=>sendBtn.disabled=!ack.checked);
+document.getElementById('apply').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  if(['a1','a2','a3','a4'].some(id=>!v(id))||!ack.checked){
+    document.getElementById('fine').textContent='All four lines and the acknowledgment. Quality over hurry, kitten.';
+    return;
+  }
+  const text=`SINKITTENS COLLAR APPLICATION\n\n01 — WHO: ${v('a1')}\n\n02 — OFFER + DOORS: ${v('a2')}\n\n03 — EMBEDS: ${v('a3')}\n\n04 — WHY: ${v('a4')}\n\nACKNOWLEDGED: 18+ · no custody · off-platform verification · exit sacred`;
+  window.open('https://t.me/JANAX402_bot?text='+encodeURIComponent(text),'_blank');
+});
+</script>
+</body>
+</html>

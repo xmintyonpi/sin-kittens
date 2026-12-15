@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SinKittens — thirty collars. one house.</title>
+<meta name="description" content="SinKittens — an adult social house for creators. Thirty founding collars. Official doors only: every link and every stream is the creator's own. 18+ only.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Outfit:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<meta property="og:title" content="SinKittens — thirty collars. one house.">
+<meta property="og:description" content="An adult social house for creators. Verified, visible, free to leave. Official doors only. 18+">
+<meta property="og:image" content="https://xmintyonpi.github.io/sin-kittens/assets/og.png">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --sk-base:#07060a; --sk-panel:#100b14; --sk-panel-2:#241c2a; --sk-ink:#f4eef8; --sk-ink-dim:#cbc0d4;
+  --sk-accent:#ff48b9; --sk-accent-deep:#c4126e; --sk-violet:#c9a6ff; --sk-cyan:#8fe7ff;
+  --sk-gray:#a99bb8; --sk-glow:1;
+  --sk-accent-glow:0 0 calc(54px * var(--sk-glow)) var(--sk-accent);
+  --sk-hairline:inset 0 0 0 1px #ff4d8d80;
+  --sk-deepdrop:0 18px 34px #00000080;
+  --sk-ring:inset 0 0 0 1.5px var(--sk-accent), inset 0 0 0 3.5px rgba(0,0,0,.55);
+  --sk-bg-ambient:radial-gradient(760px 460px at 50% -8%, color-mix(in oklab,var(--sk-accent) 13%,transparent), transparent 70%),
+    radial-gradient(500px 300px at 85% 22%, color-mix(in oklab,var(--sk-violet) 8%,transparent), transparent 70%);
+  --sk-bg-grid:linear-gradient(#ffffff09 1px,transparent 1px) 0 0/48px 48px,
+    linear-gradient(90deg,#ffffff09 1px,transparent 1px) 0 0/48px 48px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--sk-base);color:var(--sk-ink);font-family:"Outfit",system-ui,sans-serif;
+  font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.display{font-family:"Cinzel",serif}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8rem}
+a{color:var(--sk-cyan);text-decoration:none}
+a:hover{color:var(--sk-accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--sk-accent);outline-offset:3px}
+.wrap{max-width:58rem;margin:0 auto;padding:0 1.3rem}
+
+/* ------- THE 18+ GATE: the tag hanging on the door ------- */
+.gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--sk-base);
+  background-image:var(--sk-bg-grid),var(--sk-bg-ambient)}
+.gate-panel{text-align:center;max-width:30rem;padding:3rem 2rem}
+.gate-ring{width:120px;height:120px;margin:0 auto 1.6rem;border-radius:46% 54% 48% 52%;
+  background:linear-gradient(135deg,#ffffff33 0 8%,transparent 8% 18%,#ff4d8d29 18% 42%,transparent 42%),
+    linear-gradient(#221828,#0c0a10);
+  box-shadow:var(--sk-ring),var(--sk-accent-glow);display:grid;place-items:center;
+  font-family:"Cinzel",serif;font-size:1.5rem;color:var(--sk-accent)}
+.gate-panel h1{font-family:"Cinzel",serif;font-size:2rem;font-weight:600;letter-spacing:.14em;
+  display:flex;align-items:center;justify-content:center;gap:1rem}
+.gate-panel h1::before,.gate-panel h1::after{content:"";height:1px;width:3.2rem;background:linear-gradient(90deg,transparent,#ff4d8d80)}
+.gate-panel h1::after{background:linear-gradient(270deg,transparent,#ff4d8d80)}
+.gate-panel p{color:var(--sk-gray);font-size:.92rem;margin:1rem 0 1.6rem;max-width:24rem;margin-left:auto;margin-right:auto}
+.gate-btn{font-family:"Cinzel",serif;font-size:.95rem;padding:.85rem 2.4rem;border-radius:999px;border:none;
+  background:linear-gradient(180deg,var(--sk-accent),var(--sk-accent-deep));color:#fff;font-weight:600;
+  letter-spacing:.14em;cursor:pointer}
+.gate-btn:hover{box-shadow:var(--sk-accent-glow)}
+.gate-fine{font-size:.72rem;color:var(--sk-gray);margin-top:1.2rem;max-width:22rem;margin-left:auto;margin-right:auto}
+body.gated main, body.gated footer{display:none}
+
+/* ------- HERO: the collar is the centerpiece ------- */
+.hero{position:relative;padding:5rem 0 3rem;text-align:center;
+  background-image:var(--sk-bg-grid),var(--sk-bg-ambient);background-repeat:no-repeat}
+@media (prefers-reduced-motion:no-preference){
+  .hero .breath{animation:breath 6s ease-in-out infinite}
+  @keyframes breath{0%,100%{--sk-glow:1}50%{--sk-glow:1.35}}
+}
+.hero-collar{position:relative;width:150px;height:150px;margin:0 auto 1.7rem;border-radius:46% 54% 48% 52%;
+  background:conic-gradient(from 210deg,#ff48b9,#c9a6ff,#8fe7ff,#c4126e,#ff48b9);
+  padding:3px;box-shadow:0 0 calc(60px*var(--sk-glow)) color-mix(in oklab,var(--sk-accent) 55%,transparent)}
+.hero-collar .inner{width:100%;height:100%;border-radius:46% 54% 48% 52%;background:linear-gradient(160deg,#241c2a,#0c0a10 58%);
+  display:grid;place-items:center;font-family:"Cinzel",serif;font-size:2.1rem;color:var(--sk-ink);
+  text-shadow:0 0 18px color-mix(in oklab,var(--sk-accent) 60%,transparent)}
+.hero-collar .tag{position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);
+  width:58px;height:46px;border-radius:12px 12px 16px 16px;background:linear-gradient(160deg,#f4eef8,#cbb8dd);
+  color:#2a1130;font-family:"Cinzel",serif;font-weight:600;font-size:.78rem;
+  display:grid;place-items:center;padding-top:6px;box-shadow:var(--sk-deepdrop),0 0 18px #ff48b955}
+.hero-collar .tag::before{content:"";position:absolute;top:5px;left:50%;transform:translateX(-50%);
+  width:9px;height:9px;border-radius:50%;background:var(--sk-base);box-shadow:0 0 0 2px #ff48b9aa}
+.eyebrow{font-family:ui-monospace,monospace;font-size:.68rem;letter-spacing:.34em;color:var(--sk-violet)}
+.hero h1{font-family:"Cinzel",serif;font-size:clamp(2.3rem,7vw,3.6rem);font-weight:600;letter-spacing:.12em;
+  color:var(--sk-ink);padding:.5rem 0 .2rem}
+.hero h1 span{color:var(--sk-accent);text-shadow:0 0 24px color-mix(in oklab,var(--sk-accent) 55%,transparent)}
+.tagline{color:var(--sk-ink-dim);max-width:34rem;margin:.9rem auto 0;font-weight:300;font-size:1.02rem}
+.tagline b{color:var(--sk-ink);font-weight:600}
+.founder-line{margin-top:1.3rem;font-size:.92rem;color:var(--sk-ink-dim)}
+.founder-line a{border-bottom:1px solid #ff48b966;padding-bottom:1px}
+
+h2{font-family:"Cinzel",serif;font-size:1.4rem;font-weight:600;letter-spacing:.05em;display:flex;
+  align-items:baseline;gap:.7rem;padding:0 0 1.2rem}
+h2::before{content:"";width:.6rem;height:.6rem;border-radius:46% 54% 48% 52%;
+  background:var(--sk-accent);box-shadow:0 0 14px var(--sk-accent);flex:none;align-self:center}
+h2 .charter{font-family:"Outfit",sans-serif;font-size:.88rem;font-weight:300;font-style:italic;color:var(--sk-gray);letter-spacing:0}
+section{padding:3.2rem 0;border-top:2px solid #ffffff2b}
+
+/* ------- Z4: floating navigation ------- */
+.flynav{position:fixed;top:.9rem;left:50%;transform:translateX(-50%);z-index:40;
+  display:flex;gap:.15rem;align-items:center;padding:.35rem .5rem;border-radius:999px;
+  background:color-mix(in oklab,var(--sk-panel) 72%,transparent);backdrop-filter:blur(16px) saturate(1.2);
+  box-shadow:var(--sk-hairline),var(--sk-deepdrop)}
+.flynav a{font-size:.78rem;padding:.3rem .7rem;border-radius:999px;color:var(--sk-ink-dim)}
+.flynav a:hover{color:var(--sk-ink);background:#ff4d8d2b}
+.flynav .cta{background:linear-gradient(180deg,var(--sk-accent),var(--sk-accent-deep));color:#fff;font-weight:600}
+.flynav .cta:hover{color:#fff;box-shadow:var(--sk-accent-glow)}
+@media (max-width:640px){.flynav{gap:0;padding:.3rem}.flynav a{font-size:.7rem;padding:.28rem .5rem}}
+
+/* ------- THE THIRTY: variable visual weight, not 30 identical cards ------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:1rem;grid-auto-flow:dense}
+.kitten{position:relative;background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,0) 42%),linear-gradient(#2c2633,#121016 48%,#241c2a);
+  border-radius:18px;padding:1.5rem .9rem 1.1rem;text-align:center;
+  box-shadow:var(--sk-hairline),var(--sk-deepdrop);transition:box-shadow .18s,transform .18s}
+.kitten.open{padding:1.2rem .7rem .9rem}
+/* ears: bigger, lit from the same top-left direction */
+.kitten::before,.kitten::after{content:"";position:absolute;top:-10px;width:30px;height:26px;
+  background:linear-gradient(135deg,rgba(255,255,255,.09),transparent 50%),var(--sk-panel-2);
+  clip-path:polygon(0 100%,22% 0,56% 66%,100% 30%,100% 100%)}
+.kitten::before{left:11%}
+.kitten::after{right:11%;transform:scaleX(-1)}
+.kitten:hover{transform:translateY(-3px);box-shadow:var(--sk-hairline),var(--sk-deepdrop),var(--sk-accent-glow)}
+.kitten .ring{width:62px;height:62px;border-radius:46% 54% 48% 52%;margin:0 auto .8rem;
+  background:linear-gradient(135deg,#ffffff38 0 8%,transparent 8% 18%,#ff4d8d29 18% 42%,transparent 42%),
+    linear-gradient(#221828,#0c0a10)}
+.kitten.adopted .ring{box-shadow:var(--sk-ring),var(--sk-accent-glow)}
+.kitten h3{font-size:1.02rem;font-weight:600}
+.kitten.adopted h3{color:var(--sk-ink)}
+.kitten .state{font-size:.78rem;color:var(--sk-ink-dim);padding-top:.25rem}
+.kitten .state.on{color:var(--sk-cyan)}
+.badge{display:inline-block;font-family:ui-monospace,monospace;font-size:.66rem;letter-spacing:.1em;
+  color:var(--sk-cyan);border:1px solid #8fe7ff66;border-radius:999px;padding:.14rem .55rem;margin-top:.35rem}
+.kitten.open h3{color:var(--sk-gray);font-weight:400}
+.kitten.open .ring{opacity:.8}
+.kitten a{display:block;color:inherit}
+.kitten .adopt-cta{display:inline-block;margin-top:.45rem;font-size:.76rem;color:var(--sk-accent);
+  padding:.28rem .75rem;border-radius:999px;box-shadow:var(--sk-hairline)}
+/* flagship: the founder wears a 2x2 card */
+.kitten.flagship{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column;justify-content:center;
+  padding:2rem 1.4rem}
+.kitten.flagship .ring{width:104px;height:104px;box-shadow:var(--sk-ring),var(--sk-accent-glow)}
+.kitten.flagship h3{font-size:1.35rem}
+.kitten.flagship .state{font-size:.85rem}
+.kitten.flagship .flagbio{color:var(--sk-ink-dim);font-size:.9rem;font-weight:300;padding:.5rem .2rem .7rem;font-style:italic}
+/* first nine: featured weight — violet hairline */
+.kitten.feat{box-shadow:inset 0 0 0 1px #c9a6ff59,var(--sk-deepdrop)}
+.kitten.feat:hover{box-shadow:inset 0 0 0 1px #c9a6ff59,var(--sk-deepdrop),var(--sk-accent-glow)}
+
+/* ------- SIGNALS: the notice board ------- */
+.signals .sig{padding:1.15rem 1.3rem;border-radius:18px;background:linear-gradient(160deg,#ffffff29,transparent 28%),var(--sk-panel);
+  box-shadow:var(--sk-hairline),var(--sk-deepdrop);margin-bottom:1.1rem;border-left:3px solid #ff48b988}
+.sig .who{display:flex;gap:.75rem;align-items:center;padding-bottom:.55rem}
+.sig .avatar{width:44px;height:44px;border-radius:46% 54% 48% 52%;background:linear-gradient(#221828,#0c0a10);box-shadow:var(--sk-ring)}
+.sig .who b{font-weight:600}
+.sig .mono{color:var(--sk-violet);padding-left:.4rem}
+.sig p{color:#e6dcea;font-size:1rem;max-width:38rem;padding:.1rem 0 .55rem}
+.sig .foot{color:var(--sk-gray);font-size:.8rem}
+
+.events .ev{display:flex;justify-content:space-between;gap:1rem;padding:1rem 1.25rem;border-radius:16px;
+  background:var(--sk-panel);box-shadow:var(--sk-hairline);margin-bottom:.8rem;align-items:center;flex-wrap:wrap}
+.ev b{font-weight:600}
+.ev .mono{color:var(--sk-cyan)}
+
+.rails{counter-reset:r}
+.rails li{list-style:none;counter-increment:r;padding:.75rem 0 .75rem 3.2rem;position:relative;color:var(--sk-ink-dim)}
+.rails li::before{content:counter(r,upper-roman) ".";position:absolute;left:.4rem;font-family:ui-monospace,monospace;color:var(--sk-accent)}
+.rails b{color:var(--sk-ink);font-weight:600}
+
+footer{padding:2.4rem 0 3.2rem;border-top:2px solid #ffffff2b;text-align:center;color:var(--sk-gray);font-size:.85rem}
+.pawrow{letter-spacing:.7em;font-size:.85rem;color:var(--sk-accent);padding-bottom:.5rem}
+footer .mono{padding-top:.3rem;color:var(--sk-violet)}
+@media (max-width:480px){.grid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}.hero-collar{width:120px;height:120px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body class="gated">
+
+<div class="gate" id="gate">
+  <div class="gate-panel">
+    <div class="gate-ring">18+</div>
+    <h1>SINKITTENS</h1>
+    <p>Thirty collars hang in one house. Adult social space — every door here is official,
+    held by its own kitten. Nothing here is for minors, and nothing here routes your money anywhere it didn't ask to go.</p>
+    <button class="gate-btn" onclick="document.body.classList.remove('gated');document.getElementById('gate').remove()">CROSS THE THRESHOLD</button>
+    <p class="gate-fine">By entering you confirm you are of legal age in your jurisdiction.
+    SinKittens hosts links and embeds — payments and content live on each creator's own platforms.</p>
+  </div>
+</div>
+
+<main class="wrap">
+  <nav class="flynav" aria-label="House navigation">
+    <a href="#roster">the thirty</a><a href="#signals">signals</a><a href="#events">events</a><a href="#rails">rails</a><a href="ledger.html">the ledger</a>
+    <a class="cta" href="apply.html">claim a collar</a>
+  </nav>
+  <header class="hero">
+    <div class="eyebrow">EST. MMXXVI · OFFICIAL DOORS ONLY · 18+</div>
+    <div class="hero-collar breath" aria-hidden="true"><div class="inner">S·K</div><div class="tag">Nº 01</div></div>
+    <h1>SIN<span>KITTENS</span></h1>
+    <p class="tagline">Thirty founding collars. <b>Verified</b>, <b>visible</b>, and <b>free to leave</b> —
+    every kitten's posts, links and streams arrive through the platforms' own official doors.
+    <b>The house hosts identity — never bodies, never your money.</b></p>
+    <div class="founder-line">The founder holds collar 01 → <a href="kitties/kitten-01.html">enter her room</a></div>
+    <div class="claim-chip mono" id="claim-chip">· counting collars ·</div>
+  </header>
+
+  <section id="roster">
+    <h2>The Thirty <span class="charter">a permanent founding distinction, not a rank you can buy</span></h2>
+    <div class="grid">
+      <div class="kitten adopted flagship"><div class="ring"></div><h3>kissedbyevie</h3>
+        <div class="state on">FOUNDER · collar 01</div>
+        <span class="badge">VERIFICATION PENDING</span>
+        <p class="flagbio">Founder of the house. Her signals, her doors, her live collar — the room opens the night the first nine fill.</p>
+        <a class="adopt-cta" href="kitties/kitten-01.html">enter her room →</a></div>
+      <!-- 29 open collars generated below -->
+      <div class="kitten feat open"><div class="ring"></div><h3>collar 02</h3><div class="state">open seat</div><a class="adopt-cta" href="apply.html">apply →</a></div>
+      <div class="kitten feat open"><div class="ring"></div><h3>collar 03</h3><div class="state">open seat</div><a class="adopt-cta" href="apply.html">apply →</a></div>
+      <div class="kitten feat open"><div class="ring"></div><h3>collar 04</h3><div class="state">open seat</div><a class="adopt-cta" href="apply.html">apply →</a></div>
+      <div class="kitten feat open"><div class="ring"></div><h3>collar 05</h3><div class="state">open seat</div><a class="adopt-cta" href="apply.html">apply →</a></div>
+      <div class="kitten feat open"><div class="ring"></div><h3>collar 06</h3><div class="state">open seat</div><a class="adopt-cta" href="apply.html">apply →</a></div>
+      <div class="kitten feat open"><div class="ring"></div><h3>collar 07</h3><div class="state">open seat</div><a class="adopt-cta" href="apply.html">apply →</a></div>
+      <div class="kitten feat open"><div class="ring"></div><h3>collar 08</h3><div class="state">open seat</div><a class="adopt-cta" href="apply.html">apply →</a></div>
+      <div class="kitten feat open"><div class="ring"></div><h3>collar 09</h3><div class="state">open seat</div><a class="adopt-cta" href="apply.html">apply →</a></div>
+      <div class="kitten feat open"><div class="ring"></div><h3>collar 10</h3><div class="state">open seat</div><a class="adopt-cta" href="apply.html">apply →</a></div>
+      <div class="kitten open"><div class="ring"></div><h3>collar 11</h3><div class="state">open seat</div><a class="adopt-cta" href="apply.html">apply →</a></div>
+      <div class="kitten open"><div class="ring"></div><h3>collar 12</h3><div class="state">open seat</div><a class="adopt-cta" href="apply.html">apply →</a></div>
+      <div class="kitten open"><div class="ring"></div><h3>collar 13</h3><div class="state">open seat</div><a class="adopt-cta" href="apply.html">apply →</a></div>
+      <div class="kitten open"><div class="ring"></div><h3>collar 14</h3><div class="state">open seat</div><a class="adopt-cta" href="apply.html">apply →</a></div>
+      <div class="kitten open"><div class="ring"></div><h3>collar 15</h3><div class="state">open seat</div><a class="adopt-cta" href="apply.html">apply →</a></div>
+      <div class="kitten open"><div class="ring"></div><h3>collar 16</h3><div class="state">open seat</div><a class="adopt-cta" href="apply.html">apply →</a></div>
+      <div class="kitten open"><div class="ring"></div><h3>collar 17</h3><div class="state">open seat</div><a class="adopt-cta" href="apply.html">apply →</a></div>
+      <div class="kitten open"><div class="ring"></div><h3>collar 18</h3><div class="state">open seat</div><a class="adopt-cta" href="apply.html">apply →</a></div>
+      <div class="kitten open"><div class="ring"></div><h3>collar 19</h3><div class="state">open seat</div><a class="adopt-cta" href="apply.html">apply →</a></div>
+      <div class="kitten open"><div class="ring"></div><h3>collar 20</h3><div class="state">open seat</div><a class="adopt-cta" href="apply.html">apply →</a></div>
+      <div class="kitten open"><div class="ring"></div><h3>collar 21</h3><div class="state">open seat</div><a class="adopt-cta" href="apply.html">apply →</a></div>
+      <div class="kitten open"><div class="ring"></div><h3>collar 22</h3><div class="state">open seat</div><a class="adopt-cta" href="apply.html">apply →</a></div>
+      <div class="kitten open"><div class="ring"></div><h3>collar 23</h3><div class="state">open seat</div><a class="adopt-cta" href="apply.html">apply →</a></div>
+      <div class="kitten open"><div class="ring"></div><h3>collar 24</h3><div class="state">open seat</div><a class="adopt-cta" href="apply.html">apply →</a></div>
+      <div class="kitten open"><div class="ring"></div><h3>collar 25</h3><div class="state">open seat</div><a class="adopt-cta" href="apply.html">apply →</a></div>
+      <div class="kitten open"><div class="ring"></div><h3>collar 26</h3><div class="state">open seat</div><a class="adopt-cta" href="apply.html">apply →</a></div>
+      <div class="kitten open"><div class="ring"></div><h3>collar 27</h3><div class="state">open seat</div><a class="adopt-cta" href="apply.html">apply →</a></div>
+      <div class="kitten open"><div class="ring"></div><h3>collar 28</h3><div class="state">open seat</div><a class="adopt-cta" href="apply.html">apply →</a></div>
+      <div class="kitten open"><div class="ring"></div><h3>collar 29</h3><div class="state">open seat</div><a class="adopt-cta" href="apply.html">apply →</a></div>
+      <div class="kitten open"><div class="ring"></div><h3>collar 30</h3><div class="state">open seat</div><a class="adopt-cta" href="apply.html">apply →</a></div>
+    </div>
+  </section>
+
+  <section id="signals">
+    <h2>Signals <span class="charter">the room talks — tips and paid pages stay on the kitten's own doors</span></h2>
+    <div class="signals" id="signal-feed">
+      <div class="slot">loading signals…</div>
+    </div>
+  </section>
+
+  <section id="events">
+    <h2>Upcoming <span class="charter">seats are free — everything else is on their doors</span></h2>
+    <div class="events">
+      <div class="ev"><b>First Nine Night</b><span class="mono">when 9 collars fill</span><a href="apply.html">reserve a look →</a></div>
+      <div class="ev"><b>The Thirty Gala</b><span class="mono">when 30 collars fill</span><a href="apply.html">reserve a look →</a></div>
+    </div>
+  </section>
+
+  <section id="rails">
+    <h2>House Rails <span class="charter">filed like a constitution, enforced like a ledger</span></h2>
+    <ol class="rails">
+      <li><b>Official doors only.</b> Every link and embed comes from the platform's own share machinery. No scraping, ever.</li>
+      <li><b>No custody.</b> SinKittens routes nothing. Tips, subs, cam minutes — they live on each kitten's own platforms.</li>
+      <li><b>Verified by a human.</b> The collar badge is the founder's signature, checked against real documents off-platform. The house files no ID images.</li>
+      <li><b>One-tap report.</b> A scam-report button lives inside every kitten's room; reports are published as casefiles, stripped of identities.</li>
+      <li><b>Exit is sacred.</b> A kitten leaves by saying so; her seat returns to the dark and stays dark a season.</li>
+      <li><b>Eighteen only.</b> The gate is not decoration.</li>
+    </ol>
+  </section>
+
+  <footer>
+    <div class="pawrow" aria-hidden="true">🐾 · 🐾 · 🐾</div>
+    <p class="display" style="color:var(--sk-ink);letter-spacing:.12em">SINKITTENS</p>
+    <p class="mono">EST. MMXXVI · THIRTY COLLARS · OFFICIAL DOORS ONLY · 18+</p>
+    <p style="padding-top:.4rem">Scam report / contact — <a href="https://t.me/JANAX402_bot?text=SCAM%20REPORT%20-%20SINKITTENS">@JANAX402_bot</a> · <a href="ledger.html">the ledger</a> ·
+    built by <a href="https://xmintyonpi.github.io/jana-x402/">JANA X402 Systems</a></p>
+  </footer>
+</main>
+<script>
+  // ---- living-house feeds: roster.json + signals.json (the bot writes; the wall breathes) ----
+  const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  async function loadJSON(u){ const r = await fetch(u,{cache:'no-store'}); if(!r.ok) throw 0; return r.json(); }
+  function renderRoster(d){
+    const g = document.getElementById('roster-grid'); if(!g) return;
+    const claimed = d.collars.filter(c=>c.state!=='open').length;
+    g.innerHTML = d.collars.map(c => {
+      if(c.state==='open')
+        return '<div class="kitten open'+(c.n<=10?' feat':'')+'"><div class="ring"></div><h3>collar '+String(c.n).padStart(2,'0')+'</h3><div class="state">open seat</div><a class="adopt-cta" href="apply.html">apply →</a></div>';
+      const live = c.live?'state on':'state';
+      const label = c.state==='founder' ? 'FOUNDER · collar '+String(c.n).padStart(2,'0')
+                  : (c.live ? 'LIVE NOW · collar '+String(c.n).padStart(2,'0') : 'collar '+String(c.n).padStart(2,'0'));
+      return '<div class="kitten adopted'+(c.n===1?' flagship':'')+(c.n<=10&&!c.live?' feat':'')+'">'
+        +'<div class="ring"'+(c.live?' style="box-shadow:var(--sk-ring),0 0 40px var(--sk-accent)"':'')+'></div>'
+        +'<h3>'+esc(c.name)+'</h3><div class="'+live+'">'+label+'</div>'
+        +(c.state!=='founder'&&c.live?'<span class="badge">WATCH HER DOOR ↗</span>':'')
+        +(c.n===1?'<span class="badge">VERIFICATION PENDING</span><p class="flagbio">Founder of the house. Her signals, her doors, her live collar — the room opens the night the first nine fill.</p>':'')
+        +(c.href?'<a class="adopt-cta" href="'+esc(c.href)+'">enter her room →</a>':'')+'</div>';
+    }).join('');
+    const chip = document.getElementById('claim-chip');
+    if(chip){
+      chip.textContent = (claimed===1) ? 'COLLAR 1 OF 30 CLAIMED — THE HOUSE OPENS AT 9'
+        : (claimed<9) ? claimed+' OF 30 COLLARS CLAIMED — THE HOUSE OPENS AT 9'
+        : (claimed<30) ? claimed+' OF 30 · FIRST NINE NIGHT IMMINENT'
+        : 'THE THIRTY IS FULL — THE ALLEY WAITS';
+      chip.style.display = 'inline-block'; chip.style.padding = '.3rem .9rem'; chip.style.borderRadius = '999px';
+      chip.style.border = '1px solid #ff48b955'; chip.style.color = 'var(--sk-ink)'; chip.style.letterSpacing = '.12em';
+    }
+  }
+  function renderSignals(d){
+    const f = document.getElementById('signal-feed'); if(!f) return;
+    const posts = d.posts || [];
+    f.innerHTML = posts.slice(-12).reverse().map(p =>
+      '<div class="sig"><div class="who"><div class="avatar"></div><div><b>'+esc(p.who)+'</b><span class="mono">'+esc(p.tag)+'</span></div></div>'
+      +'<p>'+esc(p.text)+'</p><div class="foot mono">'+esc(p.when)+' · via her own platforms</div></div>'
+    ).join('') || '<div class="slot">the board is quiet — the first signal is always the founder's.</div>';
+  }
+  loadJSON('roster.json').then(renderRoster).catch(()=>{
+    const g=document.getElementById('roster-grid');
+    if(g) g.innerHTML='<div class="slot">the roster feed is asleep — nothing to fear, nothing hidden.</div>';
+  });
+  loadJSON('signals.json').then(renderSignals).catch(()=>{ const f=document.getElementById('signal-feed'); if(f) f.innerHTML='<div class="slot">signal feed asleep.</div>'; });
+</script>
+<script>
+  if(new URLSearchParams(location.search).get('preview')==='1'){
+    document.body.classList.remove('gated');
+    const g=document.getElementById('gate'); if(g) g.remove();
+  }
+</script>
+</body>
+</html>
