@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://xmintyonpi.github.io/sin-kittens/sitemap.xml
